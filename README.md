@@ -1,58 +1,105 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# TASKED — Mini Task Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+TASKED is a simple, responsive task management web application built with Laravel and MySQL. Users can create an account, manage their tasks, update task statuses, and keep track of their work through a dashboard.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- User registration, login, and logout
+- Create, view, edit, and delete tasks
+- Add a title, description, status, and due date to each task
+- Filter tasks by Pending, In Progress, and Completed
+- Dashboard showing task counts by status
+- Form validation and error messages
+- Responsive layout for desktop and mobile
+- User-specific task management
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Backend:** PHP, Laravel
+- **Database:** MySQL
+- **Frontend:** HTML, CSS, JavaScript, Blade
+- **Development Environment:** XAMPP
 
-## Learning Laravel
+## Installation
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+### 1. Clone the repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone YOUR_REPOSITORY_URL
+cd tasked
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Replace `YOUR_REPOSITORY_URL` with your GitHub repository URL.
 
-## Contributing
+### 2. Install dependencies
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3. Configure the environment
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+copy .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+### 4. Create the database
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Start MySQL using XAMPP and create a database named `tasked_db`.
 
-## License
+Update your `.env` file with your local database credentials:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=tasked_db
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Adjust the username and password if your MySQL configuration differs.
+
+### 5. Run migrations
+
+```bash
+php artisan migrate
+```
+
+### 6. Start the application
+
+```bash
+php artisan serve
+```
+
+Open `http://127.0.0.1:8000` in your browser and register an account to get started.
+
+## Screenshots
+
+Add screenshots of your actual application to the `screenshots` folder.
+
+**Login Page**
+
+![Login Page](screenshots/login.png)
+
+**Dashboard**
+
+![Dashboard](screenshots/dashboard.png)
+
+**Task List**
+
+![Task List](screenshots/task-list.png)
+
+## Approach and Challenges
+
+I used Laravel's MVC structure to organize routes, controllers, models, and views. MySQL stores user and task data, while Laravel handles authentication, validation, and task operations.
+
+One of the main challenges was associating tasks with their users and ensuring users could manage only their own tasks. I also worked on status filtering and creating a responsive interface.
+
+## Author
+
+**Ali Mustafa**
+
+- GitHub: https://github.com/alimustafa-dev99
+- Portfolio: https://alimustafa-portfolio.epizy.com
